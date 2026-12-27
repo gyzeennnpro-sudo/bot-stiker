@@ -1,4 +1,5 @@
 const enabled = Boolean(process.stdout.isTTY) && process.env.NO_COLOR !== '1'
+export const stdoutIsTTY = Boolean(process.stdout.isTTY)
 
 const ansi = enabled
   ? {
@@ -14,7 +15,7 @@ const ansi = enabled
     }
   : Object.fromEntries(['reset', 'pink', 'purple', 'blue', 'white', 'gray', 'green', 'yellow', 'red'].map(key => [key, '']))
 
-const paint = (color, text) => `${ansi[color]}${text}${ansi.reset}`
+export const paint = (color, text) => `${ansi[color]}${text}${ansi.reset}`
 
 function pad(label, width = 13) {
   return label.toLowerCase().padEnd(width)
